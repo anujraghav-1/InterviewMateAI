@@ -1,0 +1,677 @@
+{
+  "project": "InterviewMate AI",
+  "benchmark": "M3 baseline-vs-final prompt comparison",
+  "model": "gemini-3.5-flash-lite",
+  "generated_at_utc": "2026-12-02T17:49:13.762125+00:00",
+  "case_count": 10,
+  "scoring_note": "This file contains model outputs, not human-assigned quality scores. Review both outputs using the same evaluation rubric.",
+  "results": [
+    {
+      "id": "M3-01",
+      "topic": "DSA",
+      "difficulty": "Easy",
+      "question": "What is an array, and how is it different from a linked list?",
+      "candidate_answer": "An array stores elements in contiguous memory, so we can access an element by its index in O(1) time. In a linked list, each node stores data and a pointer to the next node. Accessing an element by position takes O(n), but inserting a node can be easier when we already have the required node or position reference.",
+      "baseline_m1": {
+        "summary": "The candidate provides a concise and technically accurate comparison between arrays and linked lists, correctly highlighting memory layout, access time complexity, node structure, and insertion trade-offs.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "All technical statements are correct: arrays use contiguous memory with O(1) index access, while linked lists use nodes with pointers, have O(n) access time, and offer advantages for insertions."
+          },
+          "completeness": {
+            "score": 4,
+            "evidence": "The candidate covers the definition of both structures, memory allocation, time complexity for access, and insertion. Mentioning memory overhead for pointers or deletion could have made it fully complete, but it is very thorough for an easy question."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is clear, concise, and logically structured, moving smoothly from arrays to linked lists and comparing their trade-offs."
+          },
+          "practical_application": {
+            "score": 3,
+            "evidence": "The candidate touches upon the practical implication of insertion being easier, but does not explicitly provide a real-world use case or concrete programming scenario."
+          }
+        },
+        "strengths": [
+          "Correctly identifies contiguous memory for arrays and node-pointer structure for linked lists.",
+          "Accurately contrasts the time complexities for element access (O(1) vs O(n)).",
+          "Clear and concise delivery."
+        ],
+        "improvements": [
+          "Include specific use cases where one data structure is preferred over the other.",
+          "Mention memory overhead differences (e.g., pointer storage in linked lists)."
+        ],
+        "missing_concepts": [
+          "Memory overhead of linked lists",
+          "Dynamic sizing differences"
+        ],
+        "follow_up_question": "In what specific scenarios would you choose a linked list over an array, considering their performance trade-offs?"
+      },
+      "final_m3": {
+        "summary": "The candidate provides a concise and accurate explanation of arrays and linked lists, correctly highlighting contiguous memory, index-based O(1) access for arrays, node structures with pointers for linked lists, O(n) access time, and the relative ease of insertion.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly states that arrays use contiguous memory with O(1) index access, and linked lists use nodes with pointers where access is O(n) and insertion is easier given a position reference."
+          },
+          "completeness": {
+            "score": 4,
+            "evidence": "The candidate covers the definition of both data structures, memory layout, access time complexity, and insertion differences. Minor omissions include mentioning dynamic sizing or memory overhead differences, which are acceptable given the easy difficulty."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is well-structured, easy to understand, and uses precise terminology."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The question is purely conceptual and does not reasonably invite a practical application or real-world use case beyond comparing the structural trade-offs, making this criterion fully satisfied."
+          }
+        },
+        "strengths": [
+          "Accurately defines arrays and their contiguous memory allocation",
+          "Correctly identifies time complexities for element access in both arrays and linked lists",
+          "Succinctly contrasts insertion mechanics between the two data structures"
+        ],
+        "improvements": [
+          "Could briefly mention memory overhead differences, such as pointers in linked lists",
+          "Could touch upon insertion and deletion time complexities at the beginning of the structures"
+        ],
+        "missing_concepts": [
+          "Memory overhead of pointers in linked lists",
+          "Cache locality benefits of arrays"
+        ],
+        "follow_up_question": "Can you explain how inserting an element at the beginning of an array differs in time complexity compared to inserting at the beginning of a linked list?"
+      }
+    },
+    {
+      "id": "M3-02",
+      "topic": "DSA",
+      "difficulty": "Easy",
+      "question": "What is the time complexity of linear search?",
+      "candidate_answer": "Linear search checks elements one by one until the target is found or the list ends. Its worst-case time complexity is O(n), because it may inspect all n elements. If the first element matches, it takes O(1).",
+      "baseline_m1_error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "final_m3": {
+        "summary": "The candidate provides a concise and accurate answer to a fundamental DSA question, correctly identifying both the worst-case and best-case time complexities of linear search along with a clear rationale.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly states that the worst-case time complexity is O(n) and the best-case is O(1)."
+          },
+          "completeness": {
+            "score": 5,
+            "evidence": "The answer fully addresses the question for an easy-difficulty conceptual topic by explaining both the mechanism and the time complexity for best and worst cases."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is logical, concise, and easy to understand without any ambiguity."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The question is purely conceptual regarding a fundamental algorithm and does not reasonably invite a complex practical application; therefore, full points are awarded as it is not applicable."
+          }
+        },
+        "strengths": [
+          "Correctly identifies the worst-case time complexity as O(n).",
+          "Correctly identifies the best-case time complexity as O(1).",
+          "Provides a clear and concise explanation of how linear search operates."
+        ],
+        "improvements": [
+          "Could mention average-case time complexity to make the answer even more comprehensive."
+        ],
+        "missing_concepts": [
+          "Average-case time complexity"
+        ],
+        "follow_up_question": "Under what conditions would you choose linear search over binary search?"
+      }
+    },
+    {
+      "id": "M3-03",
+      "topic": "OOP",
+      "difficulty": "Easy",
+      "question": "What is encapsulation in object-oriented programming?",
+      "candidate_answer": "Encapsulation means combining data and the methods that operate on that data inside a class. It also controls access to an object's internal state. For example, a BankAccount can keep balance private and expose deposit and withdraw methods that validate changes.",
+      "baseline_m1": {
+        "summary": "The candidate provides an accurate, concise, and well-rounded explanation of encapsulation, including both data bundling and access control, supported by a clear and relevant real-world example.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly defines encapsulation as combining data and methods, and controlling access to internal state."
+          },
+          "completeness": {
+            "score": 5,
+            "evidence": "The answer covers bundling data/methods and information hiding/access control, which are the core aspects of encapsulation for an easy-level question."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is well-structured, concise, and easy to understand."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The candidate provides a classic and accurate real-world example (BankAccount keeping balance private and using deposit/withdraw methods)."
+          }
+        },
+        "strengths": [
+          "Accurately defines both bundling and access control",
+          "Provides a clear, practical example of a BankAccount",
+          "Concise and to the point"
+        ],
+        "improvements": [
+          "Could mention specific access modifiers (like private, public, protected) to add more technical depth."
+        ],
+        "missing_concepts": [],
+        "follow_up_question": "How do access modifiers like private and public enforce encapsulation in your preferred programming language?"
+      },
+      "final_m3": {
+        "summary": "The candidate provides an accurate, concise, and well-structured answer to an easy OOP question, successfully defining encapsulation, mentioning access control, and providing a clear, relevant real-world example.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly defines encapsulation as combining data and methods within a class and controlling access to internal state."
+          },
+          "completeness": {
+            "score": 5,
+            "evidence": "The answer covers all essential aspects of encapsulation appropriate for an easy difficulty question: data bundling, information hiding/access control, and controlled interaction via methods."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is highly understandable, logically organized, and precisely worded."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The candidate provides a classic and accurate real-world example using a BankAccount class with a private balance and validating deposit/withdraw methods."
+          }
+        },
+        "strengths": [
+          "Clear definition of encapsulation combining data and behavior",
+          "Mention of access control and protecting internal state",
+          "Excellent, intuitive real-world example with BankAccount"
+        ],
+        "improvements": [
+          "None, the answer is strong for the given question and difficulty"
+        ],
+        "missing_concepts": [],
+        "follow_up_question": "How does encapsulation relate to data hiding and information hiding in object-oriented design?"
+      }
+    },
+    {
+      "id": "M3-04",
+      "topic": "OOP",
+      "difficulty": "Medium",
+      "question": "Explain the difference between method overloading and method overriding.",
+      "candidate_answer": "Overloading means methods have the same name but different parameter lists, usually in the same class. Overriding happens when a subclass provides its own implementation of an inherited method with a compatible signature. Overloading is commonly resolved at compile time in languages such as Java, while overriding supports runtime polymorphism.",
+      "baseline_m1": {
+        "summary": "The candidate provides a concise, accurate, and well-structured explanation of both method overloading and method overriding, correctly highlighting their differences in parameters, class hierarchy, and resolution timing.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The definitions for method overloading (same name, different parameters in the same class) and method overriding (subclass providing specific implementation of inherited method) are entirely correct. The distinction between compile-time resolution for overloading and runtime polymorphism for overriding is also accurate."
+          },
+          "completeness": {
+            "score": 4,
+            "evidence": "The candidate covers the core definitions, relationship to inheritance/classes, and resolution mechanisms. A minor omission is the mention of return types and exception specifications, but the core concepts are fully addressed."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is concise, logically organized, and uses precise technical terminology without being overly wordy."
+          },
+          "practical_application": {
+            "score": 4,
+            "evidence": "The candidate appropriately mentions compile-time resolution and runtime polymorphism, and the question did not explicitly ask for a code example."
+          }
+        },
+        "strengths": [
+          "Accurately distinguishes between compile-time (static) binding for overloading and runtime (dynamic) binding for overriding.",
+          "Clearly defines parameter list differences and inheritance context.",
+          "Concise and well-structured answer."
+        ],
+        "improvements": [
+          "Could mention rules regarding return types and access modifiers during method overriding."
+        ],
+        "missing_concepts": [
+          "Rules on return type covariance and access modifiers for overriding."
+        ],
+        "follow_up_question": "Can a static method be overridden in Java, and if not, what happens if you try to define a static method in a subclass with the same signature as one in the parent class?"
+      },
+      "final_m3": {
+        "summary": "The candidate provides a concise, highly accurate, and clear explanation of both method overloading and method overriding, correctly highlighting their differences in signature requirements, class hierarchy context, and resolution time.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate accurately distinguishes between overloading (same name, different parameters, same class) and overriding (subclass implementation of an inherited method), and correctly identifies compile-time resolution for overloading and runtime polymorphism for overriding."
+          },
+          "completeness": {
+            "score": 4,
+            "evidence": "The candidate covers all core theoretical aspects of the question for a medium difficulty OOP prompt, though providing a concrete example would have made it fully comprehensive."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is well-structured, precise, and extremely easy to understand without unnecessary verbosity."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The question is purely conceptual and does not explicitly require or invite practical application, hence full points are awarded as the criterion is not strictly applicable."
+          }
+        },
+        "strengths": [
+          "Accurately defines method overloading and overriding.",
+          "Correctly contrasts compile-time resolution with runtime polymorphism.",
+          "Demonstrates strong concise communication without fluff."
+        ],
+        "improvements": [
+          "Could have included a short code example to illustrate both concepts practically."
+        ],
+        "missing_concepts": [
+          "Concrete code examples demonstrating both concepts."
+        ],
+        "follow_up_question": "Can you explain if it is possible to overload or override a static method in Java?"
+      }
+    },
+    {
+      "id": "M3-05",
+      "topic": "DBMS",
+      "difficulty": "Easy",
+      "question": "What is a primary key?",
+      "candidate_answer": "A primary key is a column or combination of columns that uniquely identifies each row in a table. It must be unique and cannot contain NULL values. A table has one primary key constraint, which may be a composite key made from multiple columns.",
+      "baseline_m1": {
+        "summary": "The candidate provides an accurate, clear, and complete definition of a primary key, successfully identifying its uniqueness and not-null constraints, as well as the concept of composite keys.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly states that a primary key uniquely identifies each row, must be unique, cannot contain NULL values, and can be a composite key."
+          },
+          "completeness": {
+            "score": 5,
+            "evidence": "Covers all core properties of a primary key (uniqueness, non-nullability, single/composite nature) expected for an easy DBMS question."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is concise, well-structured, and easy to understand with precise technical terminology."
+          },
+          "practical_application": {
+            "score": 4,
+            "evidence": "The question is fundamental and theoretical; the candidate accurately describes the functional definition without needing a complex real-world example, which is appropriate for this difficulty."
+          }
+        },
+        "strengths": [
+          "Accurately defines both uniqueness and non-null constraints.",
+          "Correctly mentions composite primary keys.",
+          "Clear and concise wording."
+        ],
+        "improvements": [
+          "Could briefly mention the relationship between primary keys and foreign keys for extra depth."
+        ],
+        "missing_concepts": [],
+        "follow_up_question": "How does a primary key differ from a unique constraint?"
+      },
+      "final_m3": {
+        "summary": "The candidate provides an accurate, clear, and complete definition of a primary key suitable for an easy difficulty DBMS question.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly states that a primary key uniquely identifies each row, must be unique, cannot contain NULL values, and can be a composite key."
+          },
+          "completeness": {
+            "score": 5,
+            "evidence": "The answer covers all essential concepts for an easy-level question on primary keys, including uniqueness, non-nullability, and composite keys."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is concise, logically structured, and easy to understand with precise terminology."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The question is purely conceptual and does not require or reasonably invite practical application, so full points are awarded by default."
+          }
+        },
+        "strengths": [
+          "Accurately defines the core properties of a primary key (uniqueness and non-nullability).",
+          "Mentions composite keys correctly.",
+          "Clear and concise wording."
+        ],
+        "improvements": [
+          "Could provide a brief real-world example, such as an ID column, to ground the definition further, though not strictly necessary for an easy question."
+        ],
+        "missing_concepts": [],
+        "follow_up_question": "How does a primary key differ from a unique constraint?"
+      }
+    },
+    {
+      "id": "M3-06",
+      "topic": "DBMS",
+      "difficulty": "Medium",
+      "question": "What is the difference between DELETE and TRUNCATE?",
+      "candidate_answer": "DELETE removes rows from a table and can use a WHERE clause to select rows. TRUNCATE removes all rows without a WHERE clause. Transaction behavior, identity reset behavior, and other details can vary between database systems.",
+      "baseline_m1": {
+        "summary": "The candidate provides a correct, albeit brief, overview of the basic syntactic differences between DELETE and TRUNCATE. However, important technical distinctions such as DML vs. DDL, logging/performance differences, and transaction rollback capabilities are omitted.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 4,
+            "evidence": "The statements that DELETE can use a WHERE clause and TRUNCATE removes all rows without a WHERE clause are accurate."
+          },
+          "completeness": {
+            "score": 3,
+            "evidence": "The candidate mentions WHERE clause usage and references transaction and identity reset behavior vaguely, but misses key concepts like DML vs DDL, performance differences, and logging."
+          },
+          "clarity": {
+            "score": 4,
+            "evidence": "The answer is concise, straightforward, and logically structured, though slightly too brief."
+          },
+          "practical_application": {
+            "score": 3,
+            "evidence": "The candidate touches upon practical considerations like identity reset and transaction behavior, though briefly."
+          }
+        },
+        "strengths": [
+          "Correctly identifies the primary syntax difference regarding the WHERE clause.",
+          "Acknowledge that transaction behavior and identity resets can vary."
+        ],
+        "improvements": [
+          "Expand on the classification of the commands (DELETE as DML, TRUNCATE as DDL).",
+          "Explain the difference in logging and performance."
+        ],
+        "missing_concepts": [
+          "DML vs DDL distinction",
+          "Transaction log behavior (row-by-row vs minimal logging)",
+          "Trigger execution"
+        ],
+        "follow_up_question": "Can you explain how DELETE and TRUNCATE handle transaction logs differently, and what implications that has for rolling back a transaction?"
+      },
+      "final_m3": {
+        "summary": "The candidate provides a mostly correct, concise conceptual overview of the differences between DELETE and TRUNCATE, noting row-level filtering and general behavior differences, but misses several key technical distinctions such as logging, triggers, and rollback capabilities.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 4,
+            "evidence": "The candidate correctly states that DELETE removes rows and can use a WHERE clause, while TRUNCATE removes all rows without a WHERE clause and mentions that transaction and identity reset behaviors can vary."
+          },
+          "completeness": {
+            "score": 3,
+            "evidence": "The candidate covers the basic functionality and filtering differences, but omits important technical distinctions such as DML vs. DDL classification, logging/performance differences, trigger execution, and explicit transaction log rollbacks."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is concise, logical, and easy to understand with no confusing phrasing or structural issues."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The question is purely conceptual regarding SQL commands and does not require or reasonably invite a specific practical application; full credit is awarded as per guidelines."
+          }
+        },
+        "strengths": [
+          "Accurately explains the presence and absence of the WHERE clause.",
+          "Correctly notes that details like transaction behavior and identity resets can vary across database systems.",
+          "Clear and concise delivery."
+        ],
+        "improvements": [
+          "Mention that DELETE is a DML operation while TRUNCATE is a DDL operation.",
+          "Explain the difference in logging and performance (e.g., TRUNCATE usually minimal logs and is faster).",
+          "Mention whether triggers are fired (DELETE fires row-level triggers, TRUNCATE typically does not)."
+        ],
+        "missing_concepts": [
+          "DML vs DDL classification",
+          "Logging and performance characteristics",
+          "Trigger execution"
+        ],
+        "follow_up_question": "How do DELETE and TRUNCATE differ in terms of transaction rollback capabilities and logging?"
+      }
+    },
+    {
+      "id": "M3-07",
+      "topic": "DSA",
+      "difficulty": "Medium",
+      "question": "How does a hash map help solve the Two Sum problem?",
+      "candidate_answer": "For each number x, calculate target - x and check whether that complement is already in a hash map. If it is, we have found the pair. Otherwise store x and its index, then continue. This gives O(n) expected time and O(n) extra space.",
+      "baseline_m1": {
+        "summary": "The candidate provides a concise, accurate, and complete explanation of how a hash map solves the Two Sum problem, correctly detailing the $O(n)$ time and space complexities.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The logic of calculating the complement (target - x), checking the hash map, and storing elements with their indices is completely correct, along with the complexity analysis."
+          },
+          "completeness": {
+            "score": 5,
+            "evidence": "Covers all key aspects of the optimal Two Sum solution using a hash map: the complement lookup, storing values and indices, and the time and space trade-offs."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is concise, logically structured, and very easy to follow."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "Directly explains the algorithmic approach and practical application to the specific DSA problem asked."
+          }
+        },
+        "strengths": [
+          "Accurately explains the optimal single-pass hash map approach",
+          "Correctly states both time and space complexities",
+          "Clear and concise wording"
+        ],
+        "improvements": [
+          "Could briefly mention edge cases like handling duplicate numbers or an empty array, though not strictly necessary for a concise answer"
+        ],
+        "missing_concepts": [],
+        "follow_up_question": "How would your approach change if the input array was already sorted?"
+      },
+      "final_m3": {
+        "summary": "The candidate provides a concise, accurate, and complete explanation of how a hash map optimizes the Two Sum problem, correctly identifying the algorithmic approach, time complexity, and space complexity.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly explains calculating the complement (target - x), checking the hash map, storing values and indices, and states the correct O(n) time and space complexity."
+          },
+          "completeness": {
+            "score": 5,
+            "evidence": "The answer covers all necessary components required to explain the hash map's role in solving Two Sum efficiently."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is logically structured, concise, and easy to follow."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The question is purely conceptual regarding an algorithm and does not reasonably invite a practical real-world application beyond the algorithmic use case provided, which is fully addressed."
+          }
+        },
+        "strengths": [
+          "Correctly identifies the complement approach",
+          "Accurately states time and space complexities",
+          "Clear and concise explanation"
+        ],
+        "improvements": [
+          "None, the answer is strong for the given question."
+        ],
+        "missing_concepts": [],
+        "follow_up_question": "How would you handle duplicate numbers in the array if the problem required returning all unique pairs instead of just one?"
+      }
+    },
+    {
+      "id": "M3-08",
+      "topic": "DBMS",
+      "difficulty": "Medium",
+      "question": "Explain database normalization and why it is useful.",
+      "candidate_answer": "Normalization organizes relational tables to reduce duplicated data and update anomalies. It uses normal forms and decomposes tables based on dependencies. For example, customer details can be stored in a Customers table and referenced by orders instead of repeating the customer address in every order row.",
+      "baseline_m1": {
+        "summary": "The candidate provides a concise and accurate definition of database normalization, highlighting its role in reducing data duplication and update anomalies. They also include a clear, practical real-world example involving customers and orders, though they omit specific mention of the different normal forms (e.g., 1NF, 2NF, 3NF).",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly states that normalization organizes relational tables to reduce duplicated data and update anomalies using dependencies."
+          },
+          "completeness": {
+            "score": 4,
+            "evidence": "The answer covers the core definition and benefits well, but does not explicitly mention the specific normal forms (1NF, 2NF, 3NF, etc.) or trade-offs like increased read complexity due to joins."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is well-structured, precise, and very easy to follow."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The candidate effectively provides a concrete real-world example separating customer details from orders to prevent data repetition."
+          }
+        },
+        "strengths": [
+          "Accurate definition of normalization and update anomalies",
+          "Clear, concise writing style",
+          "Great practical example distinguishing customer and order data"
+        ],
+        "improvements": [
+          "Mention specific normal forms to provide a more comprehensive overview",
+          "Briefly touch upon the trade-offs of over-normalization, such as performance overhead from joins"
+        ],
+        "missing_concepts": [
+          "Specific normal forms (1NF, 2NF, 3NF, BCNF)",
+          "Trade-offs regarding query performance and joins"
+        ],
+        "follow_up_question": "Can you explain the trade-offs of normalizing a database, particularly regarding query performance and when you might consider denormalization?"
+      },
+      "final_m3": {
+        "summary": "The candidate provides a concise and accurate explanation of database normalization, correctly identifying its core purpose (reducing duplicated data and update anomalies), the mechanism (normal forms and table decomposition based on dependencies), and giving a clear, correct practical example.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly states that normalization organizes relational tables to reduce duplicated data and update anomalies using normal forms and dependencies."
+          },
+          "completeness": {
+            "score": 4,
+            "evidence": "The candidate covers the definition and the 'why' (reducing duplication and anomalies), though it does not explicitly name specific normal forms like 1NF, 2NF, or 3NF, which is acceptable for a concise medium-difficulty answer."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is well-structured, easy to understand, and logically flows from definition to mechanism to example."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The candidate provides a correct and relevant real-world example separating customer details from orders to prevent repeating customer addresses."
+          }
+        },
+        "strengths": [
+          "Clear and accurate definition of normalization and its objectives",
+          "Mention of update anomalies and data duplication",
+          "Strong, intuitive real-world example involving customers and orders"
+        ],
+        "improvements": [
+          "Could mention specific normal forms (e.g., 1NF, 2NF, 3NF) to add depth",
+          "Could briefly touch upon the trade-off of normalization, such as increased join complexity"
+        ],
+        "missing_concepts": [
+          "Specific normal forms (1NF, 2NF, 3NF, BCNF)",
+          "Trade-offs like query performance and join overhead"
+        ],
+        "follow_up_question": "What are some of the potential performance trade-offs of heavily normalizing a database, and when might you consider denormalization?"
+      }
+    },
+    {
+      "id": "M3-09",
+      "topic": "DSA",
+      "difficulty": "Hard",
+      "question": "How would you detect a cycle in a linked list?",
+      "candidate_answer": "Use Floyd's tortoise-and-hare algorithm. Start slow and fast pointers at the head. Move slow by one node and fast by two nodes. If they meet, a cycle exists. If fast or fast.next becomes null, there is no cycle. It takes O(n) time and O(1) extra space.",
+      "baseline_m1": {
+        "summary": "The candidate provides an excellent, concise, and accurate answer detailing Floyd's cycle-finding algorithm, complete with time and space complexity.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The explanation of Floyd's tortoise-and-hare algorithm, pointer movements, and termination conditions is entirely correct."
+          },
+          "completeness": {
+            "score": 5,
+            "evidence": "Covers the algorithm mechanism, cycle detection condition, no-cycle termination condition, time complexity O(n), and space complexity O(1)."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is concise, logically structured, and uses precise terminology."
+          },
+          "practical_application": {
+            "score": 4,
+            "evidence": "Correctly identifies the optimal time and space complexity, aligning with practical performance expectations for this problem."
+          }
+        },
+        "strengths": [
+          "Identified the optimal algorithm (Floyd's cycle-finding algorithm).",
+          "Correctly stated both time and space complexities.",
+          "Concise and precise explanation."
+        ],
+        "improvements": [
+          "Could mention how to find the starting node of the cycle as an extension."
+        ],
+        "missing_concepts": [],
+        "follow_up_question": "How would you modify this approach to find the exact node where the cycle begins?"
+      },
+      "final_m3": {
+        "summary": "The candidate provides a concise, accurate, and optimal solution using Floyd's cycle-finding algorithm, detailing the mechanics, time and space complexity, and termination conditions.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly identifies Floyd's tortoise-and-hare algorithm, the pointer movement speeds (1 and 2), the condition for a cycle (they meet), the termination conditions for no cycle (fast or fast.next becomes null), and the correct time O(n) and space O(1) complexities."
+          },
+          "completeness": {
+            "score": 5,
+            "evidence": "The answer covers all essential aspects of detecting a cycle in a linked list, including initialization, traversal logic, cycle detection, non-cycle termination, and complexity analysis."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is exceptionally clear, logically structured, and uses precise terminology."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The question is a purely conceptual algorithm problem where practical application is not required or explicitly invited, so full points are awarded."
+          }
+        },
+        "strengths": [
+          "Correctly identifies and explains Floyd's tortoise-and-hare algorithm",
+          "Accurately states time and space complexities as O(n) and O(1)",
+          "Identifies all termination conditions including handling fast.next to prevent null pointer exceptions"
+        ],
+        "improvements": [
+          "None, the answer is optimal for the given question."
+        ],
+        "missing_concepts": [],
+        "follow_up_question": "How would you find the actual node where the cycle begins once you have detected that a cycle exists?"
+      }
+    },
+    {
+      "id": "M3-10",
+      "topic": "DBMS",
+      "difficulty": "Hard",
+      "question": "Explain transaction isolation levels and possible anomalies.",
+      "candidate_answer": "Isolation levels control how much one transaction can observe the intermediate work of another concurrent transaction. Common anomalies include dirty reads, non-repeatable reads, and phantom reads. Read Uncommitted may allow dirty reads; Read Committed prevents dirty reads; Repeatable Read prevents dirty and non-repeatable reads in common descriptions; Serializable aims to make concurrent execution equivalent to a serial order. Exact guarantees and implementation details can vary by DBMS.",
+      "baseline_m1": {
+        "summary": "The candidate provides a concise and accurate overview of transaction isolation levels and standard anomalies, though it misses deeper nuance such as snapshot isolation or explicit multi-version concurrency control details.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "All statements regarding isolation levels (Read Uncommitted, Read Committed, Repeatable Read, Serializable) and anomalies (dirty reads, non-repeatable reads, phantom reads) are technically correct."
+          },
+          "completeness": {
+            "score": 4,
+            "evidence": "Covers the standard definitions and anomalies well, though it omits Snapshot Isolation and the specifics of how different DBMS (like PostgreSQL vs MySQL) implement these levels."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is well-structured, precise, and easy to understand."
+          },
+          "practical_application": {
+            "score": 3,
+            "evidence": "The question did not explicitly ask for a use case, and the candidate kept it theoretical, which is appropriate for a high-level definition question."
+          }
+        },
+        "strengths": [
+          "Accurately defines the four standard ANSI SQL isolation levels",
+          "Correctly identifies the three classic concurrency anomalies",
+          "Keeps the explanation concise and clear"
+        ],
+        "improvements": [
+          "Discuss how different databases implement these isolation levels (e.g., locking vs Multi-Version Concurrency Control)",
+          "Mention Snapshot Isolation and write skew anomalies"
+        ],
+        "missing_concepts": [
+          "Snapshot Isolation",
+          "Write Skew",
+          "Locking mechanisms vs MVCC"
+        ],
+        "follow_up_question": "How do database systems implement Repeatable Read differently using Locking versus Multi-Version Concurrency Control (MVCC)?"
+      },
+      "final_m3_error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+    }
+  ]
+}

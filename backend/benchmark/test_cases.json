@@ -1,0 +1,72 @@
+[
+  {
+    "id": "M3-01",
+    "topic": "DSA",
+    "difficulty": "Easy",
+    "question": "What is an array, and how is it different from a linked list?",
+    "answer": "An array stores elements in contiguous memory, so we can access an element by its index in O(1) time. In a linked list, each node stores data and a pointer to the next node. Accessing an element by position takes O(n), but inserting a node can be easier when we already have the required node or position reference."
+  },
+  {
+    "id": "M3-02",
+    "topic": "DSA",
+    "difficulty": "Easy",
+    "question": "What is the time complexity of linear search?",
+    "answer": "Linear search checks elements one by one until the target is found or the list ends. Its worst-case time complexity is O(n), because it may inspect all n elements. If the first element matches, it takes O(1)."
+  },
+  {
+    "id": "M3-03",
+    "topic": "OOP",
+    "difficulty": "Easy",
+    "question": "What is encapsulation in object-oriented programming?",
+    "answer": "Encapsulation means combining data and the methods that operate on that data inside a class. It also controls access to an object's internal state. For example, a BankAccount can keep balance private and expose deposit and withdraw methods that validate changes."
+  },
+  {
+    "id": "M3-04",
+    "topic": "OOP",
+    "difficulty": "Medium",
+    "question": "Explain the difference between method overloading and method overriding.",
+    "answer": "Overloading means methods have the same name but different parameter lists, usually in the same class. Overriding happens when a subclass provides its own implementation of an inherited method with a compatible signature. Overloading is commonly resolved at compile time in languages such as Java, while overriding supports runtime polymorphism."
+  },
+  {
+    "id": "M3-05",
+    "topic": "DBMS",
+    "difficulty": "Easy",
+    "question": "What is a primary key?",
+    "answer": "A primary key is a column or combination of columns that uniquely identifies each row in a table. It must be unique and cannot contain NULL values. A table has one primary key constraint, which may be a composite key made from multiple columns."
+  },
+  {
+    "id": "M3-06",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "question": "What is the difference between DELETE and TRUNCATE?",
+    "answer": "DELETE removes rows from a table and can use a WHERE clause to select rows. TRUNCATE removes all rows without a WHERE clause. Transaction behavior, identity reset behavior, and other details can vary between database systems."
+  },
+  {
+    "id": "M3-07",
+    "topic": "DSA",
+    "difficulty": "Medium",
+    "question": "How does a hash map help solve the Two Sum problem?",
+    "answer": "For each number x, calculate target - x and check whether that complement is already in a hash map. If it is, we have found the pair. Otherwise store x and its index, then continue. This gives O(n) expected time and O(n) extra space."
+  },
+  {
+    "id": "M3-08",
+    "topic": "DBMS",
+    "difficulty": "Medium",
+    "question": "Explain database normalization and why it is useful.",
+    "answer": "Normalization organizes relational tables to reduce duplicated data and update anomalies. It uses normal forms and decomposes tables based on dependencies. For example, customer details can be stored in a Customers table and referenced by orders instead of repeating the customer address in every order row."
+  },
+  {
+    "id": "M3-09",
+    "topic": "DSA",
+    "difficulty": "Hard",
+    "question": "How would you detect a cycle in a linked list?",
+    "answer": "Use Floyd's tortoise-and-hare algorithm. Start slow and fast pointers at the head. Move slow by one node and fast by two nodes. If they meet, a cycle exists. If fast or fast.next becomes null, there is no cycle. It takes O(n) time and O(1) extra space."
+  },
+  {
+    "id": "M3-10",
+    "topic": "DBMS",
+    "difficulty": "Hard",
+    "question": "Explain transaction isolation levels and possible anomalies.",
+    "answer": "Isolation levels control how much one transaction can observe the intermediate work of another concurrent transaction. Common anomalies include dirty reads, non-repeatable reads, and phantom reads. Read Uncommitted may allow dirty reads; Read Committed prevents dirty reads; Repeatable Read prevents dirty and non-repeatable reads in common descriptions; Serializable aims to make concurrent execution equivalent to a serial order. Exact guarantees and implementation details can vary by DBMS."
+  }
+]

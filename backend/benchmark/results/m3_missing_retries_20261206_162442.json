@@ -1,0 +1,87 @@
+{
+  "project": "InterviewMate AI",
+  "benchmark": "M3 missing evaluation retries",
+  "model": "gemini-3.5-flash-lite",
+  "generated_at_utc": "2026-12-06T10:54:12.436012+00:00",
+  "case_count": 2,
+  "scoring_note": "Contains model outputs only, not human-assigned quality scores.",
+  "results": [
+    {
+      "id": "M3-02",
+      "topic": "DSA",
+      "difficulty": "Easy",
+      "question": "What is the time complexity of linear search?",
+      "candidate_answer": "Linear search checks elements one by one until the target is found or the list ends. Its worst-case time complexity is O(n), because it may inspect all n elements. If the first element matches, it takes O(1).",
+      "baseline_m1": {
+        "summary": "The candidate provides a concise and completely accurate explanation of linear search and its time complexity, correctly identifying both the worst-case and best-case scenarios.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly states that the worst-case time complexity is O(n) and the best-case is O(1) when the first element matches."
+          },
+          "completeness": {
+            "score": 5,
+            "evidence": "The answer covers how the algorithm works (checking elements one by one) along with both best-case and worst-case time complexities, which is fully sufficient for an easy DSA question."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The explanation is clear, logically structured, and easy to follow without unnecessary jargon."
+          },
+          "practical_application": {
+            "score": 4,
+            "evidence": "The candidate explains the mechanism of checking elements one by one, which implies the use case of unsorted data structures, though a direct real-world example wasn't explicitly named. Given the question difficulty, this is entirely appropriate."
+          }
+        },
+        "strengths": [
+          "Correctly identified both worst-case O(n) and best-case O(1) time complexities.",
+          "Concise and logically structured explanation."
+        ],
+        "improvements": [
+          "Mentioning the average-case time complexity could add slight depth, though it is not strictly necessary for an easy question."
+        ],
+        "missing_concepts": [],
+        "follow_up_question": "Under what conditions would you prefer a linear search over a binary search, despite its higher time complexity?"
+      }
+    },
+    {
+      "id": "M3-10",
+      "topic": "DBMS",
+      "difficulty": "Hard",
+      "question": "Explain transaction isolation levels and possible anomalies.",
+      "candidate_answer": "Isolation levels control how much one transaction can observe the intermediate work of another concurrent transaction. Common anomalies include dirty reads, non-repeatable reads, and phantom reads. Read Uncommitted may allow dirty reads; Read Committed prevents dirty reads; Repeatable Read prevents dirty and non-repeatable reads in common descriptions; Serializable aims to make concurrent execution equivalent to a serial order. Exact guarantees and implementation details can vary by DBMS.",
+      "final_m3": {
+        "summary": "The candidate provides a concise and accurate overview of transaction isolation levels and standard anomalies, though it misses deeper discussions on locking mechanisms or implementation details.",
+        "scores": {
+          "technical_accuracy": {
+            "score": 5,
+            "evidence": "The candidate correctly identifies isolation levels (Read Uncommitted, Read Committed, Repeatable Read, Serializable) and corresponding anomalies (dirty reads, non-repeatable reads, phantom reads) without making false technical claims."
+          },
+          "completeness": {
+            "score": 4,
+            "evidence": "The candidate covers the standard SQL isolation levels and anomalies well for a conceptual question, though omitting specific implementation mechanisms like locking or MVCC."
+          },
+          "clarity": {
+            "score": 5,
+            "evidence": "The answer is exceptionally clear, logically structured, and easy to follow."
+          },
+          "practical_application": {
+            "score": 5,
+            "evidence": "The question is purely conceptual regarding database transaction isolation and does not invite practical application; therefore, full marks are awarded."
+          }
+        },
+        "strengths": [
+          "Accurately defines the purpose of transaction isolation levels.",
+          "Correctly lists the four standard isolation levels and matches them to specific anomalies.",
+          "Correctly notes that implementation details and guarantees can vary by DBMS."
+        ],
+        "improvements": [
+          "Elaborate on the specific mechanisms (such as locks, two-phase locking, or multi-version concurrency control) used to achieve these isolation levels."
+        ],
+        "missing_concepts": [
+          "Explicit mention of write anomalies like lost updates or serialization anomalies (Snapshot Isolation anomalies)."
+        ],
+        "follow_up_question": "How do Multi-Version Concurrency Control (MVCC) and locking mechanisms differ in how they implement Read Committed versus Repeatable Read isolation levels?"
+      }
+    }
+  ]
+}
