@@ -12,6 +12,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "https://interviewmateai-three.vercel.app",
+        "https://interview-mate-ai-rosy.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
